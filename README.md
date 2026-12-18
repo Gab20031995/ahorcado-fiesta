@@ -1,5 +1,7 @@
 # 🪢 Ahorcado Fiesta
 
+https://gab20031995.github.io/ahorcado-fiesta/
+
 Ahorcado por turnos para jugar en grupo: la **pantalla grande** (TV, proyector o laptop) muestra el tablero y cada jugador usa **su teléfono como control**. Hasta **4 jugadores**. Todo corre en el navegador, sin instalar nada.
 
 ## Cómo jugar
