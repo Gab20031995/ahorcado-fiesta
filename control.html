@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#12142a">
+<title>Ahorcado Fiesta · Control</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪢</text></svg>">
+<link rel="stylesheet" href="css/control.css">
+</head>
+<body>
+<section id="join" class="screen">
+  <h1 class="logo">AHORCADO <span>FIESTA</span></h1>
+  <p>Adivina letra por letra desde tu teléfono</p>
+  <label>Tu nombre<input id="name" maxlength="12" autocomplete="off" placeholder="Tu nombre"></label>
+  <label>Código de sala<input id="room" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD"></label>
+  <button id="joinbtn" class="big">Unirme</button>
+  <div id="joinstatus" class="status"></div>
+</section>
+
+<section id="wait" class="screen hidden">
+  <div id="me" class="me"></div>
+  <div id="plist" class="plist"></div>
+  <div id="leaderbox" class="hidden">
+    <div class="pick"><button data-k="cat" data-d="-1">◀</button><span id="o-cat">…</span><button data-k="cat" data-d="1">▶</button></div>
+    <div class="pick"><button data-k="rounds" data-d="-1">◀</button><span id="o-rounds">…</span><button data-k="rounds" data-d="1">▶</button></div>
+    <div class="pick"><button data-k="time" data-d="-1">◀</button><span id="o-time">…</span><button data-k="time" data-d="1">▶</button></div>
+    <button id="startbtn" class="big">¡Empezar!</button>
+  </div>
+  <div id="waitinfo" class="status"></div>
+  <div id="waitmsg" class="status">Esperando a que el jugador 1 empiece…</div>
+</section>
+
+<section id="play" class="hidden">
+  <div class="topbar">
+    <span id="p-cat"></span>
+    <span id="p-round"></span>
+    <span id="p-score" class="myscore"></span>
+  </div>
+  <div id="p-puzzle" class="mini"></div>
+  <div id="p-errors" class="errs"></div>
+  <div id="p-turn" class="turnbox"><div id="p-turntext"></div><div class="tbar"><i id="p-tbar"></i></div></div>
+  <div id="p-msg" class="pmsg"></div>
+  <div id="keys" class="keys"></div>
+  <div class="solverow">
+    <button id="solvebtn" class="ghost">💡 Resolver la frase</button>
+  </div>
+  <div id="solvebox" class="solvebox hidden">
+    <input id="solvein" autocomplete="off" placeholder="Escribe la respuesta completa">
+    <div class="row"><button id="solvesend" class="big">Enviar</button><button id="solvecancel" class="ghost">Cancelar</button></div>
+    <div class="status small">Si fallas, cuenta como error y pierdes el turno.</div>
+  </div>
+</section>
+
+<section id="end" class="screen hidden">
+  <h2 id="e-title"></h2>
+  <div id="e-phrase" class="ephrase"></div>
+  <ol id="e-list" class="elist"></ol>
+  <div id="e-leader" class="hidden">
+    <button id="nextbtn" class="big">Siguiente ronda</button>
+    <button id="lobbybtn" class="ghost">Volver a la sala</button>
+  </div>
+  <div id="e-wait" class="status">El jugador 1 decide cuándo seguir…</div>
+</section>
+
+<div id="conn" class="conn hidden">Reconectando…</div>
+
+<script src="lib/peerjs.min.js"></script>
+<script type="module" src="js/controller.js"></script>
+</body>
+</html>
